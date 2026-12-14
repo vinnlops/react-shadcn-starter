@@ -1,9 +1,9 @@
-import { HomeHero } from "@/features/home/components/HomeHero";
+import HomeScreen from "@/features/home/screens/HomeScreen";
 
 export default function HomePage() {
   return (
     <>
-      <HomeHero />
+      <HomeScreen />
     </>
   );
 }
