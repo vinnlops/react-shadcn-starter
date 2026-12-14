@@ -1,3 +1,4 @@
+import { AnimateUIProvider } from "@animate-ui/react/provider";
 import { Suspense, type PropsWithChildren } from "react";
 
 import { QueryProvider } from "./QueryProvider";
@@ -8,7 +9,9 @@ export function AppProviders({ children }: PropsWithChildren) {
 
   return (
     <QueryProvider>
-      <Suspense>{children}</Suspense>
+      <AnimateUIProvider reducedMotion="user">
+        <Suspense>{children}</Suspense>
+      </AnimateUIProvider>
       {/* <Toaster /> */}
     </QueryProvider>
   );

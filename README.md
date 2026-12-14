@@ -88,6 +88,21 @@ npm exec -- shadcn info
 
 O ESLint mantém exceções por arquivo e nome para exports da API do kit shadcn, como variantes e hooks. As demais verificações continuam ativas. Exports mistos ainda podem fazer o Vite propagar a atualização aos módulos que os importam.
 
+## Animate UI
+
+Os componentes shadcn compatíveis usam as primitivas animadas do Base UI. O provider segue a preferência de movimento reduzido do sistema e o layout das rotas já inclui `PageTransition`.
+
+Importe efeitos, textos, números e outros componentes diretamente de `@animate-ui/react/primitives/...`. Os fundos, botões e ícones do registry ficam em `@/shared/shadcn/components/animate-ui/`. Os ícones Lucide ficam em `icons/` e os Hugeicons em `icons/hugeicons/`.
+
+Para instalar ou animar outros componentes:
+
+```bash
+npm exec -- shadcn add @animate-ui/icons-lucide-bell
+npx @animate-ui/cli@latest animate all --dry-run
+```
+
+[Documentação do Animate UI](https://animate-ui.com/docs)
+
 ## Infraestrutura disponível
 
 O projeto inclui TanStack Query, com provider e configuração em `core`, Zustand para o tema e Zod para configuração de ambiente. As dependências completas estão no `package.json`; utilize cada recurso conforme a necessidade da funcionalidade.

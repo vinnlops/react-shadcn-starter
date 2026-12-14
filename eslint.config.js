@@ -27,6 +27,13 @@ const shadcnExportNames = {
   'toggle.tsx': ['toggleVariants'],
 }
 
+const animateUIExportNames = {
+  'icons/**/*.tsx': ['animations'],
+  'buttons/flip.tsx': ['useFlipButton'],
+  'buttons/github-stars.tsx': ['githubStarsButtonVariants'],
+  'buttons/theme-toggler.tsx': ['themeTogglerButtonVariants', 'useThemeTogglerButton'],
+}
+
 export default defineConfig([
   globalIgnores(['dist']),
   {
@@ -41,8 +48,11 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
-  ...Object.entries(shadcnExportNames).map(([file, allowExportNames]) => ({
-    files: [`src/shared/shadcn/components/ui/${file}`],
+  ...[
+    ...Object.entries(shadcnExportNames).map(([file, names]) => [`ui/${file}`, names]),
+    ...Object.entries(animateUIExportNames).map(([file, names]) => [`animate-ui/${file}`, names]),
+  ].map(([file, allowExportNames]) => ({
+    files: [`src/shared/shadcn/components/${file}`],
     rules: {
       'react-refresh/only-export-components': [
         'error',
